@@ -6,7 +6,7 @@
 :root{--cream:#fff4da;--butter:#ffc83d;--coral:#ef5b45;--mint:#7bd3b0;--ink:#1d2540}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--ink);color:var(--ink);font:17px/1.35 Itim,ui-rounded,system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
-#g{position:absolute;left:50%;top:50%;transform-origin:0 0;overflow:hidden;border-radius:14px;background:#7bc652}
+#g{position:fixed;left:50%;top:50%;transform-origin:0 0;overflow:hidden;border-radius:14px;background:#7bc652}
 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer}
 .btn{font:inherit;padding:8px 14px;border:2.5px solid var(--ink);border-radius:12px;background:var(--cream);color:var(--ink);cursor:pointer;min-height:44px}
 .btn:active{transform:translateY(1px)}.btn:focus-visible,input:focus-visible{outline:3px solid var(--butter);outline-offset:2px}
@@ -78,11 +78,10 @@ const yum=()=>{tone(520,780,.09);tone(780,1040,.1,'sine',.1,.08)},oink=()=>{tone
 rescue=()=>[523,659,784,1047].forEach((f,i)=>tone(f,f*1.01,.12,'triangle',.11,i*.07)),grabS=()=>tone(400,150,.25,'sawtooth',.08),
 sad=()=>{tone(330,220,.2,'triangle',.12);tone(220,130,.3,'triangle',.12,.18)},blip=()=>tone(900,900,.05,'sine',.04);
 
-function fit(){const por=innerHeight>innerWidth*1.1,vw=por?innerHeight:innerWidth,vh=por?innerWidth:innerHeight,s=Math.min(vw/960,vh/640);W=Math.round(vw/s);H=Math.round(vh/s);g.style.width=W+'px';g.style.height=H+'px';
- if(por){g.style.transform=`rotate(90deg) scale(${s})`;g.style.marginLeft=H/2*s+'px';g.style.marginTop=-W/2*s+'px'}
- else{g.style.transform=`scale(${s})`;g.style.marginLeft=-W/2*s+'px';g.style.marginTop=-H/2*s+'px'}
- if(W>H*2.7)W=Math.round(H*2.7);if(H>W)H=W;g.style.width=W+'px';g.style.height=H+'px';KS=Math.min(W/SW,H/SH);OX=(W-SW*KS)/2;OY=(H-SH*KS)*.4;RX=SX+(W-OX)/KS;Q=Math.min(2.5,Math.max(1,s*(devicePixelRatio||1)));cv.width=W*Q;cv.height=H*Q;c.imageSmoothingQuality='high'}
-g.style.width=W+'px';g.style.height=H+'px';document.body.className='land';
+function fit(){const por=innerHeight>innerWidth*1.1,s=Math.min(innerWidth/(por?640:960),innerHeight/(por?960:640));W=Math.round(innerWidth/s);H=Math.round(innerHeight/s);g.style.width=W+'px';g.style.height=H+'px';
+ g.style.transform=`scale(${s})`;g.style.marginLeft=-W/2*s+'px';g.style.marginTop=-H/2*s+'px';
+ if(W>H*2.7)W=Math.round(H*2.7);if(H>W&&innerHeight<=innerWidth*1.1)H=W;g.style.width=W+'px';g.style.height=H+'px';KS=Math.min(W/SW,H/SH);OX=(W-SW*KS)/2;OY=(H-SH*KS)*.4;RX=SX+(W-OX)/KS;Q=Math.min(2.5,Math.max(1,s*(devicePixelRatio||1)));cv.width=W*Q;cv.height=H*Q;c.imageSmoothingQuality='high'}
+g.style.width=W+'px';g.style.height=H+'px';document.body.className=innerHeight>innerWidth*1.1?'port':'land';
 /* heo: mỗi heo một ô riêng, không đè nhau, không trùng kiểu */
 function skin(){const used=new Set(pigs.map(p=>p.sk)),cs=[];for(let i=0;i<SK.length;i++)if(!used.has(i))cs.push(i);if(!cs.length)for(let i=0;i<SK.length;i++)cs.push(i);
  const w=cs.map(i=>1/VAL[i]);let r=R()*w.reduce((a,b)=>a+b,0);for(let j=0;j<cs.length;j++){r-=w[j];if(r<=0)return cs[j]}return cs[0]}
